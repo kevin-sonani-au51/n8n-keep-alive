@@ -1,0 +1,14 @@
+name: Keep n8n Alive
+
+on:
+  schedule:
+    # Runs every 10 minutes
+    - cron: '*/10 * * * *'
+  workflow_dispatch: # This allows you to click a button to test it immediately
+
+jobs:
+  ping-url:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Hit URL
+        run: curl -s https://n8n-9qhf.onrender.com
